@@ -6,7 +6,11 @@ plugins {
 
 android {
     namespace = "top.sacz.hook"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "top.sacz.hook"

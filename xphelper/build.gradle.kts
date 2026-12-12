@@ -52,7 +52,7 @@ afterEvaluate {
                 from(components["release"]) // 表示发布 release（jitpack 都不会使用到）
                 groupId = "com.github.suzhelan" //groupId 随便取 , 这个是依赖库的组 id
                 artifactId = "XPHelper"  //artifactId 随便取 , 依赖库的名称（jitpack 都不会使用到）
-                version = "3.1" // 当前版本依赖库版本号，这个jitpack不会使用到，只是我们开发者自己查看
+                version = "4.0" // 当前版本依赖库版本号，这个jitpack不会使用到，只是我们开发者自己查看
             }
         }
     }

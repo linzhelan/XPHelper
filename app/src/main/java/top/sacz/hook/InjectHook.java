@@ -20,7 +20,7 @@ public class InjectHook implements IXposedHookLoadPackage, IXposedHookZygoteInit
     private final HookSteps hookSteps = new HookSteps();
 
     @Override
-    public void handleLoadPackage(XC_LoadPackage.LoadPackageParam loadParam) throws Throwable {
+    public void handleLoadPackage(XC_LoadPackage.LoadPackageParam loadParam)  {
         if (loadParam.isFirstApplication) {
             loadPackageParam = loadParam;
             Method applicationCreateMethod = hookSteps.getApplicationCreateMethod(loadParam);
@@ -36,9 +36,9 @@ public class InjectHook implements IXposedHookLoadPackage, IXposedHookZygoteInit
     }
 
     @Override
-    public void initZygote(StartupParam startupParam) throws Throwable {
+    public void initZygote(StartupParam startupParam)  {
         //初始化xphelper
-        XpHelper.initZygote(startupParam);
+        XpHelper.setModuleApkPath(startupParam.modulePath);
     }
 
     private void entryHook(Context context) {

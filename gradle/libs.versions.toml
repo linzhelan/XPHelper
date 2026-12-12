@@ -1,13 +1,13 @@
 [versions]
-agp = "9.2.1"
-kotlin = "2.4.0"
-appcompat = "1.7.1"
+agp = "9.5.3"
+kotlin = "2.5.0"
+appcompat = "1.8.0"
 material = "1.14.0"
-coreKtx = "1.19.0"
+coreKtx = "1.19.1"
 fastkv = "3.0.1"
-kotlinxSerializationJson = "1.11.0"
+kotlinxSerializationJson = "1.13.0"
 activityCompose = "1.13.0"
-composeBom = "2026.05.01"
+composeBom = "2026.12.00"
 
 [libraries]
 appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
@@ -26,7 +26,7 @@ androidx-compose-material-icons-extended = { module = "androidx.compose.material
 
 #xposed api
 xposed-api = { module = "de.robv.android.xposed:api", version = "82" }
-dexkit = { module = "org.luckypray:dexkit", version = "2.2.0" }
+dexkit = { module = "org.luckypray:dexkit", version = "2.3.1" }
 
 fastkv = { group = 'io.github.billywei01', name = 'fastkv', version.ref = "fastkv" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
