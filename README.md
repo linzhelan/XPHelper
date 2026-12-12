@@ -67,7 +67,7 @@ public class ModuleEntry implements IXposedHookZygoteInit, IXposedHookLoadPackag
 
     @Override
     public void initZygote(StartupParam param) {
-        XpHelper.initZygote(param);
+        XpHelper.setModuleApkPath(param.modulePath);
     }
 
     @Override
@@ -95,11 +95,11 @@ public class ModuleEntry implements IXposedHookZygoteInit, IXposedHookLoadPackag
 
 | `XpHelper` 方法 | 调用时机与用途 |
 | --- | --- |
-| `initZygote(startupParam)` | 在 Xposed 的同名回调中保存模块 APK 路径。 |
+| `setModuleApkPath(moduleApkPath)` | 在入口回调中保存模块 APK 路径（替代旧的 initZygote）。 |
 | `initContext(application)` | 在目标应用进程拿到宿主的 Application Context 后调用。设置宿主类加载器、配置目录、Activity 代理，并按宿主版本检查 DexKit 缓存。 |
 | `setConfigPath(pathDir)` | 为后续创建的配置实例指定可写目录。若使用 `initContext`，在其后设置目录，因为它会重设默认目录。 |
 | `setConfigPassword(password)` | 为后续创建的配置实例设置全局密码及加密开关。 |
-| `injectResourcesToContext(context)` | 在 `initZygote` 后，把模块 APK 的资源加载到指定 Context。 |
+| `injectResourcesToContext(context)` | 在 `setModuleApkPath` 后，把模块 APK 的资源加载到指定 Context。 |
 
 `context`、`classLoader` 和 `moduleApkPath` 分别保存宿主上下文、宿主原始类加载器和模块 APK
 路径。完整入口见 [InjectHook.java](app/src/main/java/top/sacz/hook/InjectHook.java)。
